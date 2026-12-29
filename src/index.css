@@ -83,6 +83,24 @@ body {
   filter: sepia(0.22) contrast(1.04) saturate(0.92);
 }
 
+/* Ghost scroll hint — chevron fades in at top, drifts down, fades out (lottie-style loop) */
+@keyframes scroll-hint {
+  0%   { opacity: 0; transform: translateY(-5px); }
+  30%  { opacity: 1; }
+  60%  { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 0; transform: translateY(5px); }
+}
+
+/* Vinyl tray open animation — backdrop fades, sheet slides up with a soft landing */
+@keyframes tray-backdrop {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes tray-sheet {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
 /* Marquee scroll for overflowing player titles */
 @keyframes marquee {
   0%   { transform: translateX(0); }
