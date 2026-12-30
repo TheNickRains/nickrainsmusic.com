@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import QRCode from 'qrcode'
+import CalendarOptions from '../components/CalendarOptions'
 
 interface ShowInfo {
   city: string; venue: string; address: string
@@ -9,6 +10,7 @@ interface ShowInfo {
 interface TicketData {
   tickets: { id: string }[]
   buyerName: string
+  showId?: string
   show: ShowInfo | null
 }
 
@@ -135,34 +137,6 @@ async function saveTicket(ticketId: string, data: TicketData, label: string) {
     a.click()
     URL.revokeObjectURL(a.href)
   }
-}
-
-// ─── ICS ─────────────────────────────────────────────────────────────────────
-function downloadIcs(show: ShowInfo) {
-  const dt = show.showAt.slice(0, 10).replace(/-/g, '')
-  const uid = `nick-rains-${dt}-${crypto.randomUUID()}@nickrainsmusic.com`
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nick Rains//Ticket//EN',
-    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    `UID:${uid}`,
-    `DTSTART;TZID=America/Chicago:${dt}T190000`,
-    `DTEND;TZID=America/Chicago:${dt}T210000`,
-    `SUMMARY:Nick Rains — Live in ${show.city.split(',')[0]}`,
-    `LOCATION:${show.venue}, ${show.address}`,
-    'BEGIN:VALARM',
-    'ACTION:DISPLAY',
-    'TRIGGER:-P1D',
-    `DESCRIPTION:Nick Rains tonight — ${show.venue}`,
-    'END:VALARM',
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n')
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
-  a.download = 'nick-rains-show.ics'
-  a.click()
-  URL.revokeObjectURL(a.href)
 }
 
 // ─── Page ────────────────────────────────────────────────────────────────────
@@ -299,11 +273,14 @@ export default function Ticket() {
 
           {/* Actions */}
           <div className="flex gap-2 mt-3 shrink-0">
-            {show && (
-              <button onClick={() => downloadIcs(show)}
+            {show && data?.showId && (
+              <CalendarOptions label={'Add ' + show.venue + ' to calendar'}
+                event={{ showPath: data.showId, title: 'Nick Rains — ' + show.venue,
+                  location: [show.venue, show.address].filter(Boolean).join(', '), showAt: show.showAt,
+                  detailsUrl: 'https://live.nickrainsmusic.com/' + data.showId }}
                 className="flex-1 rounded-xl border border-white/15 bg-white/5 py-2.5 font-mono text-[9px] uppercase tracking-widest text-paper hover:bg-white/10 transition-colors">
                 + Calendar
-              </button>
+              </CalendarOptions>
             )}
             <button
               onClick={handleSave}

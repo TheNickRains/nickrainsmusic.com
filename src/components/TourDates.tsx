@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { calendarShowId, fetchTourShows, type TourShow } from '../../shared/publicShows'
+import CalendarOptions from './CalendarOptions'
 
 const primaryAction = 'inline-flex items-center justify-center border border-current rounded-full px-4 py-2 font-bold'
 const secondaryAction = 'inline-flex items-center py-2 underline underline-offset-4'
@@ -66,8 +67,11 @@ export default function TourDates({ limit }: { limit: number }) {
           <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono sm:col-span-1 sm:flex-col sm:items-end">
             {tickets && <a className={primaryAction} href={tickets} target="_blank" rel="noopener noreferrer"
               aria-label={`Get tickets for ${detail}`}>Get tickets</a>}
-            {id && <a className={tickets ? secondaryAction : primaryAction} href={'/api/ics?tour=' + id}
-              aria-label={`Add ${detail} to calendar`}>Add to calendar</a>}
+            {id && <CalendarOptions className={tickets ? secondaryAction : primaryAction} label={`Add ${detail} to calendar`}
+              event={{ showPath: 'shows/' + id, title: 'Nick Rains — ' + show.venue,
+                location: [show.venue, show.address, city].filter(Boolean).join(', '),
+                showAt: show.showAt, timeZone: show.timeZone,
+                detailsUrl: show.type === 'original' ? 'https://live.nickrainsmusic.com/shows/' + id : 'https://nickrainsmusic.com/#tour' }} />}
             {published && <a className={secondaryAction} href={'https://www.bandsintown.com/e/' + show.eventId + '?trigger=rsvp_going'}
               target="_blank" rel="noopener noreferrer" aria-label={`RSVP on Bandsintown for ${detail}`}>RSVP on Bandsintown ↗</a>}
           </div>

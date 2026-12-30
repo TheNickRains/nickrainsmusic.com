@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTicket, faLocationDot, faCheck } from '@fortawesome/free-solid-svg-icons'
 import { useCalendarShows } from '../hooks/useCalendarShows'
 import { calendarShowId, type CalendarShow } from '../../shared/publicShows'
+import CalendarOptions from '../components/CalendarOptions'
 
 // ─── Show config ─────────────────────────────────────────────────────────────
 interface ShowData {
@@ -19,6 +20,7 @@ interface ShowData {
   ticketUrl: string | null
   ticketPrice?: string     // admission as advertised by the booking
   showAt: string           // ISO 8601 show start — card flips to "Show complete" after this
+  timeZone?: string
   capacity?: number        // optional max tickets; omit for unlimited
   pricing?: {              // tiers for shows using the site's own ticketing
     presale?: { cents: number; label: string; endsAt?: string }
@@ -82,6 +84,7 @@ function showFromBooking(booking: CalendarShow): ShowData {
     date: calendarShowDate(booking),
     dateIso: booking.date,
     showAt: booking.showAt,
+    timeZone: booking.timeZone,
     ticketUrl: booking.ticketUrl?.startsWith('https://') ? booking.ticketUrl : null,
     ticketPrice: booking.ticketPrice,
     track: featuredTrack,
@@ -547,9 +550,11 @@ function ShowPage({ path, show }: { path: string; show: ShowData }) {
             </div>
           </a>
 
-          {/* iOS-style calendar card */}
-          <a
-            href={'/api/ics?show=' + encodeURIComponent(path)}
+          <CalendarOptions
+            event={{ showPath: path, title: 'Nick Rains — ' + (show.eventTitle || show.venue),
+              location: [show.venue, show.address].filter(Boolean).join(', '), showAt: show.showAt,
+              timeZone: show.timeZone, detailsUrl: 'https://live.nickrainsmusic.com/' + path }}
+            label={'Add ' + show.venue + ' to calendar'}
             className="w-full flex items-stretch gap-0 rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/8 transition-colors text-left"
           >
             {/* Calendar icon */}
@@ -570,7 +575,7 @@ function ShowPage({ path, show }: { path: string; show: ShowData }) {
             <div className="flex items-center pr-4">
               <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </div>
-          </a>
+          </CalendarOptions>
 
           {/* Tickets */}
           {ticketParam === 'success' ? (
