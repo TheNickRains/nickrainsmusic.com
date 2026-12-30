@@ -1,3 +1,4 @@
+import TourDates from '../components/TourDates'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { CONTACT, LINKS, HOOK, BIO_BRIEF, BIO_EXTENDED, CONFIGS, DRAW } from '../data'
@@ -112,16 +113,6 @@ const Epk = () => {
   const base = location.pathname.startsWith('/epk') ? '/epk' : ''
   const goTo = (a: Audience) =>
     navigate(`${a === 'standard' ? base || '/' : `${base}/${a}`}?preview`)
-
-  useEffect(() => {
-    const script = document.createElement('script')
-    script.src = 'https://widget.bandsintown.com/main.min.js'
-    script.async = true
-    document.body.appendChild(script)
-    return () => {
-      document.body.removeChild(script)
-    }
-  }, [audience])
 
   const sections: Record<string, React.ReactNode> = {
     bio: (
@@ -299,21 +290,7 @@ const Epk = () => {
 
     dates: (
       <Section key="dates" id="dates" title="Dates" note="upcoming shows">
-        <div
-          className="bit-widget-initializer"
-          data-artist-name={LINKS.bandsintownArtist}
-          data-display-local-dates="false"
-          data-display-past-dates="false"
-          data-auto-style="false"
-          data-text-color="#282825"
-          data-link-color="#c65a1e"
-          data-background-color="transparent"
-          data-display-limit="10"
-          data-link-text-color="#f5e9d1"
-          data-display-lineup="false"
-          data-display-play-my-city="false"
-          data-separator-color="rgba(40,40,37,0.2)"
-        />
+        <TourDates limit={10} />
         <a
           href={`mailto:${CONTACT.email}?subject=Booking inquiry — Nick Rains`}
           className="block text-center btn mt-6 !py-4 w-full"
