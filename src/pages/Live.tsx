@@ -551,7 +551,7 @@ function ShowPage({ path, show }: { path: string; show: ShowData }) {
           </a>
 
           <CalendarOptions
-            event={{ showPath: path, title: 'Nick Rains — ' + (show.eventTitle || show.venue),
+            event={{ title: 'Nick Rains — ' + (show.eventTitle || show.venue),
               location: [show.venue, show.address].filter(Boolean).join(', '), showAt: show.showAt,
               timeZone: show.timeZone, detailsUrl: 'https://live.nickrainsmusic.com/' + path }}
             label={'Add ' + show.venue + ' to calendar'}

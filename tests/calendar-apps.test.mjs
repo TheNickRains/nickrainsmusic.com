@@ -12,14 +12,14 @@ const { calendarAppLinks } = await vite.ssrLoadModule('/src/components/CalendarO
 const { onRequestGet, onRequestHead } = await vite.ssrLoadModule('/functions/api/ics.ts')
 const id = '00000000-0000-4000-8000-000000000001'
 const event = {
-  showPath: 'shows/' + id, title: 'Nick Rains — Keys & Strings', location: 'Keys & Strings, 2 Peña St, Key West, FL',
+  title: 'Nick Rains — Keys & Strings', location: 'Keys & Strings, 2 Peña St, Key West, FL',
   showAt: '2027-01-01T02:00:00Z', timeZone: 'America/New_York', detailsUrl: 'https://nickrainsmusic.com/#tour',
 }
 
 test('the provider links open the same show at its exact instant', () => {
   const links = calendarAppLinks(event)
-  const apple = new URL(links.apple), google = new URL(links.google), outlook = new URL(links.outlook)
-  assert.equal(apple.href, 'webcal://nickrainsmusic.com/api/ics?tour=' + id + '&subscribe=1')
+  assert.deepEqual(Object.keys(links).sort(), ['google','outlook'])
+  const google = new URL(links.google), outlook = new URL(links.outlook)
   assert.equal(google.origin + google.pathname, 'https://calendar.google.com/calendar/r/eventedit')
   assert.equal(google.searchParams.get('dates'), '20270101T020000Z/20270101T020000Z')
   assert.equal(google.searchParams.get('stz'), event.timeZone)

@@ -275,7 +275,7 @@ export default function Ticket() {
           <div className="flex gap-2 mt-3 shrink-0">
             {show && data?.showId && (
               <CalendarOptions label={'Add ' + show.venue + ' to calendar'}
-                event={{ showPath: data.showId, title: 'Nick Rains — ' + show.venue,
+                event={{ title: 'Nick Rains — ' + show.venue,
                   location: [show.venue, show.address].filter(Boolean).join(', '), showAt: show.showAt,
                   detailsUrl: 'https://live.nickrainsmusic.com/' + data.showId }}
                 className="flex-1 rounded-xl border border-white/15 bg-white/5 py-2.5 font-mono text-[9px] uppercase tracking-widest text-paper hover:bg-white/10 transition-colors">

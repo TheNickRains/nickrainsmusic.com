@@ -68,7 +68,7 @@ export default function TourDates({ limit }: { limit: number }) {
             {tickets && <a className={primaryAction} href={tickets} target="_blank" rel="noopener noreferrer"
               aria-label={`Get tickets for ${detail}`}>Get tickets</a>}
             {id && <CalendarOptions className={tickets ? secondaryAction : primaryAction} label={`Add ${detail} to calendar`}
-              event={{ showPath: 'shows/' + id, title: 'Nick Rains — ' + show.venue,
+              event={{ title: 'Nick Rains — ' + show.venue,
                 location: [show.venue, show.address, city].filter(Boolean).join(', '),
                 showAt: show.showAt, timeZone: show.timeZone,
                 detailsUrl: show.type === 'original' ? 'https://live.nickrainsmusic.com/shows/' + id : 'https://nickrainsmusic.com/#tour' }} />}

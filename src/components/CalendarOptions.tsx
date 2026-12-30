@@ -1,8 +1,6 @@
 import { useId, useRef, type ReactNode } from 'react'
-import { calendarShowId } from '../../shared/publicShows'
 
 interface CalendarEvent {
-  showPath: string
   title: string
   location: string
   showAt: string
@@ -13,11 +11,6 @@ interface CalendarEvent {
 export function calendarAppLinks(event: CalendarEvent) {
   const start = new Date(event.showAt).toISOString().replace(/\.\d{3}Z$/, 'Z')
   const stamp = start.replace(/[-:]/g, '')
-  const id = calendarShowId(event.showPath)
-  const feed = new URL('webcal://nickrainsmusic.com/api/ics')
-  feed.searchParams.set(id ? 'tour' : 'show', id || event.showPath)
-  feed.searchParams.set('subscribe', '1')
-
   const google = new URL('https://calendar.google.com/calendar/r/eventedit')
   // A booking supplies a start time only. Google requires both ends of its range.
   google.search = new URLSearchParams({
@@ -34,7 +27,7 @@ export function calendarAppLinks(event: CalendarEvent) {
     path: '/calendar/action/compose', rru: 'addevent', subject: event.title,
     startdt: start, location: event.location, body: event.detailsUrl,
   }).toString()
-  return { apple: feed.href, google: google.href, outlook: outlook.href }
+  return { google: google.href, outlook: outlook.href }
 }
 
 export default function CalendarOptions({ event, label, className, children }: {
@@ -63,7 +56,6 @@ export default function CalendarOptions({ event, label, className, children }: {
           onClick={() => dialog.current?.close()}>×</button>
       </div>
       <div className="grid gap-2 font-sans text-sm font-semibold" onClick={() => dialog.current?.close()}>
-        <a className={choice} href={links.apple}>Subscribe in Apple Calendar</a>
         <a className={choice} href={links.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
         <a className={choice} href={links.outlook} target="_blank" rel="noopener noreferrer">Outlook Calendar</a>
       </div>
