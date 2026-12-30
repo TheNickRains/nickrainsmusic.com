@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import TourDates from '../components/TourDates'
 import { Link } from 'react-router-dom'
 import { CONTACT, LINKS } from '../data'
 import JoinFlow from '../components/JoinFlow'
@@ -6,16 +6,6 @@ import JoinFlow from '../components/JoinFlow'
 // Fan-facing home — road-journal skin. Evergreen only: no release claims,
 // no counters; self-updating embeds. Industry EPK is footer-linked only.
 const Home = () => {
-  useEffect(() => {
-    const script = document.createElement('script')
-    script.src = 'https://widget.bandsintown.com/main.min.js'
-    script.async = true
-    document.body.appendChild(script)
-    return () => {
-      document.body.removeChild(script)
-    }
-  }, [])
-
   return (
     <div className="grain min-h-screen">
       {/* Full-bleed hero: the Catbird crowd shot — real stage, real audience */}
@@ -91,23 +81,9 @@ const Home = () => {
         <div className="max-w-3xl mx-auto">
           <h2 className="display text-5xl md:text-6xl text-center mb-3">Tour dates</h2>
           <p className="font-mono text-[11px] uppercase text-cream/60 text-center mb-10">
-            Performing weekly, Nashville &amp; regional — don&rsquo;t see your hometown? Request it below
+            All times local to the venue · Don&rsquo;t see your hometown? Request it below
           </p>
-          <div
-            className="bit-widget-initializer"
-            data-artist-name={LINKS.bandsintownArtist}
-            data-display-local-dates="false"
-            data-display-past-dates="false"
-            data-auto-style="false"
-            data-text-color="#f5e9d1"
-            data-link-color="#c65a1e"
-            data-background-color="transparent"
-            data-display-limit="15"
-            data-link-text-color="#f5e9d1"
-            data-display-lineup="false"
-            data-display-play-my-city="true"
-            data-separator-color="rgba(245,233,209,0.2)"
-          />
+          <TourDates limit={15} />
         </div>
       </section>
 
